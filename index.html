@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service El madani - إصلاح وتركيب الأجهزة المنزلية والإلكترونية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth; /* نزول انسيابي سلس */
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* الهيدر (شريط التنقل الرئيسي) */
+        header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #38b6ff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon-box {
+            background: linear-gradient(135deg, #e52e2e 0%, #b91c1c 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(229, 46, 46, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 22px;
+            color: #002060;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .brand-text h1 span {
+            color: #e52e2e;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #002060;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #38b6ff;
+        }
+
+        .btn-header-call {
+            background-color: #e52e2e;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(229, 46, 46, 0.3);
+            transition: 0.3s ease;
+        }
+
+        .btn-header-call:hover {
+            background-color: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        /* البنر الرئيسي (Hero Section) */
+        .hero-banner {
+            background: linear-gradient(135deg, #001a4d 0%, #002060 40%, #003399 100%);
+            color: #ffffff;
+            padding: 60px 20px;
+            border-bottom: 5px solid #38b6ff;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 320px;
+            text-align: right;
+        }
+
+        .hero-text h2 {
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .hero-text h2 span {
+            color: #ff3333;
+        }
+
+        .hero-text h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #38b6ff;
+            margin-bottom: 20px;
+        }
+
+        .hero-text .fr-text {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            font-weight: 500;
+            border-right: 3px solid #e52e2e;
+            padding-right: 10px;
+        }
+
+        .badge-btn {
+            background-color: rgba(0, 16, 48, 0.6);
+            border: 2px solid #38b6ff;
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* الكارت الإعلاني */
+        .hero-card-promo {
+            flex: 1;
+            min-width: 320px;
+            max-width: 460px;
+            background: #ffffff;
+            color: #333333;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+            border: 3px solid #38b6ff;
+            position: relative;
+        }
+
+        .card-badge-top {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #38b6ff;
+            color: #002060;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .card-title-red {
+            color: #e52e2e;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #002060;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .card-sub-fr {
+            font-size: 13px;
+            color: #475569;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .card-images-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #f1f5f9;
+            padding: 15px 10px;
+            border-radius: 12px;
+        }
+
+        .card-images-grid .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #002060;
+        }
+
+        .card-images-grid .icon-wrapper-circle {
+            width: 50px;
+            height: 50px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            color: #e52e2e;
+            font-size: 20px;
+        }
+
+        .card-images-grid span {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .card-phone-box {
+            background-color: #fff5f5;
+            border: 2px dashed #e52e2e;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: 900;
+            color: #e52e2e;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .card-phone-box:hover {
+            background-color: #ffebeb;
+        }
+
+        .card-whatsapp-box {
+            background-color: #25D366;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+            transition: 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .card-whatsapp-box:hover {
+            background-color: #1ebd54;
+        }
+
+        .card-location {
+            font-size: 12px;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        /* شريط الميزات السريع */
+        .mini-features-bar {
+            background-color: #001030;
+            padding: 15px 20px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .mini-feature-item {
+            color: #ffffff;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-feature-item i {
+            color: #38b6ff;
+            font-size: 18px;
+        }
+
+        /* استعراض الورشة (من نحن) */
+        .workshop-showcase {
+            max-width: 1200px;
+            margin: 60px auto 30px auto;
+            padding: 0 20px;
+        }
+
+        .workshop-container {
+            display: flex;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .workshop-img-box {
+            flex: 1;
+            min-width: 320px;
+            height: 400px;
+            background-image: url('IMG20260610183935.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .workshop-img-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(0,32,96,0.1), transparent);
+        }
+
+        .workshop-details {
+            flex: 1;
+            min-width: 320px;
+            padding: 40px;
+        }
+
+        .workshop-details h3 {
+            color: #002060;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .workshop-details p {
+            color: #475569;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .workshop-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .w-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #002060;
+        }
+
+        .w-badge i {
+            color: #e52e2e;
+            font-size: 16px;
+        }
+
+        /* قسم نبذة عن عملنا الجديد */
+        .our-work-section {
+            background-color: #f1f5f9;
+            padding: 60px 20px;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .our-work-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap-reverse; /* يضمن مرونة ممتازة على الهواتف */
+        }
+
+        .our-work-content {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .our-work-content h3 {
+            color: #002060;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .our-work-content p {
+            color: #334155;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .work-steps {
+            list-style: none;
+        }
+
+        .work-steps li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .work-steps li i {
+            color: #38b6ff;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+
+        .work-steps li span {
+            color: #e52e2e;
+            font-weight: 900;
+        }
+
+        .our-work-img-box {
+            flex: 1;
+            min-width: 320px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid #ffffff;
+            height: 450px;
+        }
+
+        .our-work-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* القواسم المشتركة للعناوين الرئيسية */
+        .section-main-title {
+            text-align: center;
+            color: #002060;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-main-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #e52e2e;
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* قسم خدماتنا */
+        .services-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .services-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .service-box-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-box-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            border-color: #38b6ff;
+        }
+
+        .service-box-card .icon-wrapper {
+            font-size: 32px;
+            color: #002060;
+            margin-bottom: 15px;
+            background: #f0f7ff;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+        }
+
+        .service-box-card h4 {
+            font-size: 18px;
+            color: #002060;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .service-box-card p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .btn-order-service {
+            background-color: #002060;
+            color: #ffffff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-order-service:hover {
+            background-color: #25D366;
+        }
+
+        /* الفوتر الاحترافي */
+        footer {
+            background-color: #00153a;
+            color: #ffffff;
+            padding: 30px 20px 20px 20px;
+            font-size: 14px;
+            border-top: 4px solid #e52e2e;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-item i {
+            color: #38b6ff;
+            font-size: 18px;
+        }
+
+        .footer-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom-bar {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #002a75;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        /* زر الواتساب العائم */
+        .whatsapp-floating {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            z-index: 2000;
+            transition: 0.3s transform ease;
+        }
+
+        .whatsapp-floating:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            .hero-container {
+                flex-direction: column;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-text .fr-text {
+                border-right: none;
+                border-bottom: 2px solid #e52e2e;
+                padding-right: 0;
+                padding-bottom: 10px;
+            }
+            .workshop-container, .our-work-container {
+                flex-direction: column;
+            }
+            .workshop-img-box, .our-work-img-box {
+                height: 300px;
+                width: 100%;
+            }
+            .workshop-details, .our-work-content {
+                padding: 10px 0;
+            }
+            .footer-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon-box">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Service <span>El madani</span></h1>
+                    <p>إصلاح الإلكترونيات والأجهزة المنزلية</p>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+212687791165" class="btn-header-call">
+                <i class="fa-solid fa-phone"></i>
+                إتصل بنا: 0687791165
+            </a>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-container">
+            
+            <div class="hero-text">
+                <h2>إصلاح وتركيب جميع أنواع <br><span>الأجهزة المنزلية (إلا الثلاجات)</span></h2>
+                <h3>وأجهزة المقاهي والمطاعم والـمكيفات</h3>
+                <p class="fr-text">Réparation de tout type d'électroménager (Sauf Réfrigérateurs)<br>Service rapide, fiable et garanti</p>
+                <div class="badge-btn"><i class="fa-solid fa-circle-check" style="color: #25D366; margin-left: 5px;"></i> خدمة سريعة و احترافية بأثمنة مناسبة</div>
+            </div>
+
+            <div class="hero-card-promo">
+                <div class="card-badge-top">المحل الرسمي</div>
+                <div class="card-title-red">Service El madani</div>
+                <div class="card-subtitle">إصلاح وتركيب الأجهزة المنزلية والإلكترونية (إلا الثلاجات)</div>
+                <div class="card-sub-fr">Réparation d'électroménager (Sauf Réfrigérateurs)</div>
+                
+                <div class="card-images-grid">
+                    <div class="icon-item"><div class="icon-wrapper-circle"><i class="fa-solid fa-blender"></i></div><span>أجهزة المطبخ</span></div>
+                    <div class="icon-item"><div class="icon-wrapper-circle"><i class="fa-solid fa-mug-hot"></i></div><span>آلات القهوة</span></div>
+                    <div class="icon-item"><div class="icon-wrapper-circle"><i class="fa-solid fa-soap"></i></div><span>الغسالات</span></div>
+                    <div class="icon-item"><div class="icon-wrapper-circle"><i class="fa-solid fa-tv"></i></div><span>الشاشات</span></div>
+                </div>
+
+                <a href="tel:+212687791165" class="card-phone-box">
+                    <i class="fa-solid fa-phone-flip"></i>
+                    إتصل الآن: 0687791165
+                </a>
+
+                <a href="https://wa.me/212687791165" class="card-whatsapp-box" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    راسلنا على الواتساب ديريكت
+                </a>
+
+                <div class="card-location">
+                    <i class="fa-solid fa-location-dot" style="color: #e52e2e; margin-left: 5px;"></i> 
+                    شارع ابن خلدون رقم 193 - مرتيل
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="mini-features-bar">
+        <div class="features-container">
+            <div class="mini-feature-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <div><strong>خدمة سريعة:</strong> تدخل سريع وفوري في أقرب وقت لإصلاح الأعطال.</div>
+            </div>
+            <div class="mini-feature-item">
+                <i class="fa-solid fa-user-gear"></i>
+                <div><strong>خبرة وااحترافية:</strong> سنوات طويلة من الخبرة والجودة في الإصلاح.</div>
+            </div>
+            <div class="mini-feature-item">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <div><strong>أثمنة مناسبة:</strong> نضمن لك جودة عالية جداً وأثمنة في المتناول للجميع.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من نحن (استعراض الورشة) -->
+    <section class="workshop-showcase" id="about">
+        <div class="section-main-title">من داخل ورشتنا الاحترافية</div>
+        <div class="workshop-container">
+            <div class="workshop-img-box"></div>
+            <div class="workshop-details">
+                <h3>دقة في التشخيص وعمق في الإصلاح</h3>
+                <p>نحن لا نقوم فقط بتبديل القطع بشكل عشوائي؛ بل نمتلك ورشة عمل متكاملة مجهزة بأحدث أدوات الفحص الدقيق واللحام الهندسي للوحات الإلكترونية (الـشارتات والـكارتات الرقمية). نتعامل مع أدق التفاصيل التقنية لنضمن إعادة جهازك إلى كفاءته الأصلية.</p>
+                <div class="workshop-badges">
+                    <div class="w-badge"><i class="fa-solid fa-microchip"></i> صيانة الكترونيات متقدمة وبدقة عالية</div>
+                    <div class="w-badge"><i class="fa-solid fa-screwdriver-wrench"></i> معدات فحص وقياس احترافية</div>
+                    <div class="w-badge"><i class="fa-solid fa-certificate"></i> حلول جذرية للأعطال المعقدة والصعبة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نبذة عن عملنا الجديد والاحترافي -->
+    <section class="our-work-section">
+        <div class="section-main-title">نبذة عن عملنا اليومي</div>
+        <div class="our-work-container">
+            
+            <div class="our-work-content">
+                <h3>كيف نُعيد الحياة لأجهزتك الإلكترونية؟</h3>
+                <p>في ورشتنا، نؤمن بأن كل جهاز يستحق فرصة ثانية ليعمل بكامل كفاءته. عملنا لا يعتمد على الحلول المؤقتة، بل نقوم باستقبال أجهزتكم ووضعها على طاولات الفحص التقني المتقدم. باستخدام أدوات قياس ذكية ولحام هندسي دقيق، نقوم بتتبع الخلل داخل الكارتات والدوائر الإلكترونية المعقدة وإصلاحها من الجذور لضمان عدم عودة العطل مجدداً.</p>
+                
+                <ul class="work-steps">
+                    <li><i class="fa-solid fa-microscope"></i> <div><span>1. فحص وتتبع دقيق:</span> فحص كامل للمقاومات، الترانزستورات، والدوائر للتأكد من مصدر المشكل بدقة.</div></li>
+                    <li><i class="fa-solid fa-bolt"></i> <div><span>2. لحام وصيانة هندسية:</span> معالجة بوردات التحكم بقطع غيار أصلية ومعدات لحام حراري احترافية.</div></li>
+                    <li><i class="fa-solid fa-vial-circle-check"></i> <div><span>3. اختبار الأمان والتشغيل:</span> لا نسلم أي جهاز حتى يمر بمرحلة الاختبار الشامل للتأكد من سلامته 100%.</div></li>
+                </ul>
+            </div>
+
+            <div class="our-work-img-box">
+                <!-- توظيف الصورة الجديدة مع الحفاظ على اسمها -->
+<img src="https://i.ibb.co/ksNZkhKX/اسم-الصورة.jpg" alt="طاولة العمل والصيانة الإلكترونية">            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم خدماتنا -->
+    <section class="services-section" id="services">
+        <div class="section-main-title">خدماتنا الإحترافية</div>
+        
+        <div class="services-row">
+            <div class="service-box-card">
+                <div>
+                    <div class="icon-wrapper"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <h4>إلكترونيات مختلفة</h4>
+                    <p>صيانة وإصلاح دقيق لجميع الأجهزة واللوحات الإلكترونية وأدوات الطاقة وأجهزة الفحص المختلفة كيفما كان نوعها بضمان تام.</p>
+                </div>
+                <a href="https://wa.me/212687791165?text=السلام%20عليكم،%20أريد%20إصلاح%20جهاز%20إلكتروني" class="btn-order-service" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب الخدمة الآن
+                </a>
+            </div>
+
+            <div class="service-box-card">
+                <div>
+                    <div class="icon-wrapper"><i class="fa-solid fa-blender"></i></div>
+                    <h4>أجهزة المطبخ</h4>
+                    <p>إصلاح شامل لكل تجهيزات المطبخ الكهربائية: العجانات الاحترافية، الخلاطات، العصارات، أفران الطبخ، وآلات تحضير الطعام.</p>
+                </div>
+                <a href="https://wa.me/212687791165?text=السلام%20عليكم،%20أريد%20إصلاح%20جهاز%20مطبخ" class="btn-order-service" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب الخدمة الآن
+                </a>
+            </div>
+
+            <div class="service-box-card">
+                <div>
+                    <div class="icon-wrapper"><i class="fa-solid fa-wind"></i></div>
+                    <h4>إصلاح وتثبيت المكيفات</h4>
+                    <p>تركيب، شحن غاز، وصيانة مكيفات الهواء المنزلية والتجارية لضشان عملها بأعلى كفاءة وتبريد ممتاز طيلة فترات السنة.</p>
+                </div>
+                <a href="https://wa.me/212687791165?text=السلام%20عليكم،%20أريد%20إصلاح%20أو%20تركيب%20مكيف" class="btn-order-service" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب الخدمة الآن
+                </a>
+            </div>
+
+            <div class="service-box-card">
+                <div>
+                    <div class="icon-wrapper"><i class="fa-solid fa-fire-burner"></i></div>
+                    <h4>إصلاح الميكروويف والأفران</h4>
+                    <p>حلول لجميع أعطال الميكروويف والأفران الكهربائية (عدم التسخين، توقف الدوران، مشاكل الأزرار) لجميع الماركات العالمية.</p>
+                </div>
+                <a href="https://wa.me/212687791165?text=السلام%20عليكم،%20أريد%20إصلاح%20ميكروويف" class="btn-order-service" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب الخدمة الآن
+                </a>
+            </div>
+
+            <div class="service-box-card">
+                <div>
+                    <div class="icon-wrapper"><i class="fa-solid fa-soap"></i></div>
+                    <h4>إصلاح الغسالات</h4>
+                    <p>صيانة وإصلاح الغسالات الأوتوماتيكية بالكامل والعادية، وحل مشاكل تصريف المياه، الموتور، والبرمجة بقطع غيار موثوقة.</p>
+                </div>
+                <a href="https://wa.me/212687791165?text=السلام%20عليكم،%20أريد%20إصلاح%20غسالة" class="btn-order-service" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب الخدمة الآن
+                </a>
+            </div>
+
+            <div class="service-box-card">
+                <div>
+                    <div class="icon-wrapper"><i class="fa-solid fa-tv"></i></div>
+                    <h4>إصلاح التلفاز والشاشات</h4>
+                    <p>إصلاح شاشات LED، LCD، والشاشات الذكية Smart TV. علاج مشاكل الصوت، اختفاء الإضاءة الخلفية، أو أعطال الباور كارت.</p>
+                </div>
+                <a href="https://wa.me/212687791165?text=السلام%20عليكم،%20أريد%20إصلاح%20تلفاز" class="btn-order-service" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب الخدمة الآن
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تواصل معنا (الفوتر) -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span><strong>موقع المحل:</strong> شارع ابن خلدون رقم 193 مرتيل، المغرب</span>
+            </div>
+            <div class="footer-item">
+                <i class="fa-solid fa-phone"></i>
+                <span><strong>إتصل بنا:</strong> <a href="tel:+212687791165">0687-791165</a> / 0775542011</span>
+            </div>
+            <div class="footer-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span><strong>ضمان وجودة:</strong> فحص شامل وضمان حقيقي بعد كل عملية إصلاح</span>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            &copy; 2026 جميع الحقوق محفوظة - Service El madani | تم التطوير بكل احترافية
+        </div>
+    </footer>
+
+    <a href="https://wa.me/+212687791165" class="whatsapp-floating" target="_blank" title="تواصل معنا عبر الواتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
